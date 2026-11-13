@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="./css/style.css" media="all" rel="stylesheet" />
+    <title>Zyra Anims</title>
+</head>
+
+<body>
+    <div id="app">
+        <transition name="fade-right">
+            <div class="container" v-if="visible">
+                <div class="menu">
+                    <div class="header">
+                        <div class="title">
+                            <div class="title-content">
+                                <i class="fas fa-person-walking" onerror="this.onerror=null; this.remove();"></i>
+                                <div class="text-content">
+                                    <span class="title-text">Animaciones</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-content">
+                        <div class="search">
+                            <div class="search-content">
+                                <iconify-icon icon="ic:baseline-search" id="search-icon"></iconify-icon>
+                                <input type="text" placeholder="Buscar..." v-model="searchTerm"
+                                    @focus="handleMouse(false)" @input="handleMouse(false)" @blur="handleMouse(true)" />
+                            </div>
+                            <div class="search-buttons">
+                                <div class="search-btn" @click="toggleFavorites" :class="{ active: showingFavorites }"
+                                    title="Favoritos">
+                                    <iconify-icon icon="mdi:heart"></iconify-icon>
+                                </div>
+                                <div class="search-btn" @click="toggleHistory" :class="{ active: showingHistory }"
+                                    title="Historial">
+                                    <iconify-icon icon="mdi:history"></iconify-icon>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filters" ref="filtersDiv" @mousedown="handleMouseDown" @mousemove="handleMouseMove"
+                            @mouseup="handleMouseUp" @mouseleave="handleMouseUp">
+                            <div class="filter" v-for="(filter, index) in filters" @click="setFilter(index)"
+                                :class="{selected: index === selectedFilter}" :title="filter.id">
+                                <iconify-icon :icon="filter.icon" class="icon"></iconify-icon>
+                            </div>
+                        </div>
+                        <div class="anim-list" @scroll="handleScroll">
+                            <template v-if="filteredAnims && filteredAnims.length > 0">
+                                <div class="anim" v-for="anim in filteredAnims" :key="anim.label"
+                                    @click="playAnimation(anim)">
+                                    <span id="title">{{ anim.Label }}</span>
+                                    <span id="description">
+                                        {{ anim.Walk ? '/walk' : '/e' }} {{ anim.Command }}
+                                    </span>
+                                    <div class="anim-actions">
+                                        <iconify-icon icon="mdi:eye" class="preview"
+                                            :class="{ disabled: !anim.Dictionary }" @click.stop="previewAnimation(anim)"
+                                            title="Vista previa"></iconify-icon>
+                                        <iconify-icon icon="mdi:heart" class="favorite"
+                                            :class="{ active: isFavorite(anim) }" @click.stop="toggleFavorite(anim)"
+                                            title="Favorito"></iconify-icon>
+                                    </div>
+                                </div>
+                            </template>
+                            <template v-else>
+                                <div class="no-anims">
+                                    <img src="./img/search.apng" alt="">
+                                    <span>No hay resultados.</span>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </transition>
+    </div>
+</body>
+
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vue@2.6.11"></script>
+<script src="./js/script.js"></script>
+
+</html>
